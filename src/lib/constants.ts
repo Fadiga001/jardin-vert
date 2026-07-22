@@ -1,3 +1,5 @@
+export const COMPANY_NAME = 'Azeto Multi-Services'
+
 export const WHATSAPP_NUMBER =
   import.meta.env.VITE_WHATSAPP_NUMBER || '2250707640404'
 

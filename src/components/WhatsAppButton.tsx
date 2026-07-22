@@ -1,8 +1,7 @@
 import { motion } from 'framer-motion'
-import { buildWhatsAppUrl } from '../lib/constants'
+import { COMPANY_NAME, buildWhatsAppUrl } from '../lib/constants'
 
-const DEFAULT_MESSAGE =
-  "Bonjour Jardin Vert CI, je souhaite un devis pour l'entretien de mon jardin."
+const DEFAULT_MESSAGE = `Bonjour ${COMPANY_NAME}, je souhaite un devis pour l'entretien de mon jardin.`
 
 export default function WhatsAppButton() {
   const url = buildWhatsAppUrl(DEFAULT_MESSAGE)

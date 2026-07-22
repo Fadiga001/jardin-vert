@@ -5,7 +5,7 @@ import { z } from 'zod'
 import emailjs from '@emailjs/browser'
 import { motion } from 'framer-motion'
 import { Send, MessageCircle } from 'lucide-react'
-import { buildWhatsAppUrl, QUARTIERS_FORM } from '../lib/constants'
+import { buildWhatsAppUrl, COMPANY_NAME, QUARTIERS_FORM } from '../lib/constants'
 
 const phoneRegex = /^(\+225|225)?[\s.-]?[0-9]{2}[\s.-]?[0-9]{2}[\s.-]?[0-9]{2}[\s.-]?[0-9]{2}[\s.-]?[0-9]{0,2}$/
 
@@ -87,7 +87,7 @@ export default function DevisForm() {
 
   const buildWhatsAppMessage = (data: FormData) => {
     const lines = [
-      'Bonjour Jardin Vert CI,',
+      `Bonjour ${COMPANY_NAME},`,
       'Je souhaite un devis avec les informations suivantes :',
       '',
       `Nom : ${data.nom}`,
@@ -161,7 +161,7 @@ export default function DevisForm() {
           </p>
           <a
             href={buildWhatsAppUrl(
-              'Bonjour Jardin Vert CI, je viens de soumettre une demande de devis sur votre site.',
+              `Bonjour ${COMPANY_NAME}, je viens de soumettre une demande de devis sur votre site.`,
             )}
             target="_blank"
             rel="noopener noreferrer"

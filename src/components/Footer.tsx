@@ -1,5 +1,6 @@
 import { MapPin, Phone, Mail, Clock, ExternalLink } from 'lucide-react'
-import { EMAIL, GMB_URL, WHATSAPP_DISPLAY, scrollToSection } from '../lib/constants'
+import logo from '../assets/logo.jpeg'
+import { COMPANY_NAME, EMAIL, GMB_URL, WHATSAPP_DISPLAY, scrollToSection } from '../lib/constants'
 
 function FacebookIcon() {
   return (
@@ -29,9 +30,16 @@ export default function Footer() {
     <footer className="bg-vert-900 px-4 py-12 text-vert-100 md:px-6 md:py-16">
       <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-display text-2xl font-bold text-white">
-            Jardin Vert CI
-          </p>
+          <div className="flex items-center gap-3">
+            <img
+              src={logo}
+              alt={COMPANY_NAME}
+              className="h-12 w-12 rounded-full object-cover"
+            />
+            <p className="font-display text-2xl font-bold text-white">
+              {COMPANY_NAME}
+            </p>
+          </div>
           <p className="mt-2 text-sm italic text-vert-100">
             Vos espaces verts, soignés avec passion
           </p>
@@ -121,7 +129,7 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto mt-10 max-w-6xl border-t border-vert-700 pt-6 text-center text-sm text-vert-100/70">
-        © 2025 Jardin Vert CI — Tous droits réservés
+        © 2026 {COMPANY_NAME} — Tous droits réservés
       </div>
     </footer>
   )

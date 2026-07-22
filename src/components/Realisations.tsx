@@ -12,6 +12,15 @@ interface Project {
   height: number
 }
 
+const projectImages = import.meta.glob<string>('../assets/jardin*.jpeg', {
+  eager: true,
+  import: 'default',
+})
+
+function getProjectImage(seed: string): string {
+  return projectImages[`../assets/${seed}.jpeg`] ?? ''
+}
+
 const projects: Project[] = [
   { id: 1, seed: 'jardin1', title: 'Villa Cocody', type: 'Aménagement paysager', category: 'particuliers', height: 320 },
   { id: 2, seed: 'jardin2', title: 'Résidence Riviera 3', type: 'Entretien régulier', category: 'entreprises', height: 280 },
@@ -25,6 +34,12 @@ const projects: Project[] = [
   { id: 10, seed: 'jardin10', title: 'Villa Riviera', type: 'Entretien premium', category: 'particuliers', height: 330 },
   { id: 11, seed: 'jardin11', title: 'Siège social Marcory', type: 'Espaces verts corporate', category: 'entreprises', height: 270 },
   { id: 12, seed: 'jardin12', title: 'Résidence Bingerville', type: 'Avant / Après', category: 'avant-apres', height: 300 },
+  { id: 13, seed: 'jardin13', title: 'Villa Palmeraie', type: 'Aménagement paysager', category: 'particuliers', height: 315 },
+  { id: 14, seed: 'jardin14', title: 'Immeuble Plateau', type: 'Entretien espaces communs', category: 'entreprises', height: 285 },
+  { id: 15, seed: 'jardin15', title: 'Résidence Cocody', type: 'Entretien régulier', category: 'particuliers', height: 305 },
+  { id: 16, seed: 'jardin16', title: 'Complexe Riviera', type: 'Avant / Après', category: 'avant-apres', height: 335 },
+  { id: 17, seed: 'jardin17', title: 'Entreprise Yopougon', type: 'Espaces verts corporate', category: 'entreprises', height: 275 },
+  { id: 18, seed: 'jardin18', title: 'Villa Marcory', type: 'Aménagement terrasse', category: 'particuliers', height: 325 },
 ]
 
 const filters: { key: Category; label: string }[] = [
@@ -94,7 +109,7 @@ export default function Realisations() {
               style={{ height: project.height }}
             >
               <img
-                src={`https://picsum.photos/seed/${project.seed}/800/600`}
+                src={getProjectImage(project.seed)}
                 alt={`${project.title} — ${project.type}`}
                 width={800}
                 height={600}

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Star, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
-import { GMB_URL } from '../lib/constants'
+import { COMPANY_NAME, GMB_URL } from '../lib/constants'
 
 interface Testimonial {
   name: string
@@ -27,7 +27,7 @@ const testimonials: Testimonial[] = [
     location: 'Syndic de copropriété, Riviera 3',
     type: 'Entreprise',
     quote:
-      "Nous avons confié l'entretien des espaces verts de notre résidence à Jardin Vert CI. Résultat impeccable, réactivité au top.",
+      `Nous avons confié l'entretien des espaces verts de notre résidence à ${COMPANY_NAME}. Résultat impeccable, réactivité au top.`,
     initials: 'DB',
     color: 'bg-terre-400',
   },

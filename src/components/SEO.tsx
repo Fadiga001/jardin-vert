@@ -1,10 +1,9 @@
 import { Helmet } from 'react-helmet-async'
-import { SITE_URL } from '../lib/constants'
+import { COMPANY_NAME, SITE_URL } from '../lib/constants'
 
 export default function SEO() {
-  const title = "Jardin Vert CI — Entreprise de jardinage à Abidjan, Côte d'Ivoire"
-  const description =
-    'Jardin Vert CI : services de jardinage professionnel à Abidjan. Entretien de jardins, aménagement paysager et espaces verts à Cocody, Riviera, Zone 4, Bingerville. Devis gratuit.'
+  const title = `${COMPANY_NAME} — Entreprise de jardinage à Abidjan, Côte d'Ivoire`
+  const description = `${COMPANY_NAME} : services de jardinage professionnel à Abidjan. Entretien de jardins, aménagement paysager et espaces verts à Cocody, Riviera, Zone 4, Bingerville. Devis gratuit.`
 
   return (
     <Helmet>
@@ -15,7 +14,7 @@ export default function SEO() {
         name="keywords"
         content="jardinier Abidjan, jardinage Côte d'Ivoire, entretien jardin Cocody, aménagement paysager Abidjan, espaces verts Abidjan, jardinier Riviera Abidjan"
       />
-      <meta property="og:title" content="Jardin Vert CI — Jardinage professionnel à Abidjan" />
+      <meta property="og:title" content={`${COMPANY_NAME} — Jardinage professionnel à Abidjan`} />
       <meta
         property="og:description"
         content="Entretien de jardins et aménagement paysager à Abidjan. Devis gratuit sous 24h."

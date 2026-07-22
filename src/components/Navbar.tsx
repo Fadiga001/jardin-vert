@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Phone } from 'lucide-react'
-import { WHATSAPP_DISPLAY, scrollToSection } from '../lib/constants'
+import logo from '../assets/logo.jpeg'
+import { COMPANY_NAME, WHATSAPP_DISPLAY, scrollToSection } from '../lib/constants'
 
 const links = [
   { label: 'Accueil', id: 'accueil' },
@@ -45,9 +46,16 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => handleNav('accueil')}
-          className="font-display text-xl font-bold text-vert-700 md:text-2xl"
+          className="flex items-center gap-2.5"
         >
-          Jardin Vert CI
+          <img
+            src={logo}
+            alt={COMPANY_NAME}
+            className="h-10 w-10 rounded-full object-cover md:h-11 md:w-11"
+          />
+          <span className="font-display text-lg font-bold text-vert-700 md:text-xl">
+            {COMPANY_NAME}
+          </span>
         </button>
 
         <ul className="hidden items-center gap-8 md:flex">
